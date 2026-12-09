@@ -1,0 +1,84 @@
+:root {
+  --board: #c3cdc6;
+  --ink: #1d2a2e;
+  --tag: #fbfbf7;
+  --pine: #1f6f54;
+  --flag: #d8401f;
+  --hole: #a9b5ad;
+  --head: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Public Sans", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --board: #26332f; --ink: #e8ede9; --tag: #34443f; --pine: #6fd1a5; --flag: #ff7a5c; --hole: #1b2623; }
+}
+* { box-sizing: border-box; }
+html { color-scheme: light dark; }
+body {
+  margin: 0; color: var(--ink); font: 400 1rem/1.5 var(--body);
+  background: radial-gradient(circle, var(--hole) 2.5px, transparent 3px) 0 0 / 28px 28px, var(--board);
+  min-height: 100vh; padding: max(1.5rem, env(safe-area-inset-top)) clamp(1rem, 4vw, 3rem) 4rem;
+}
+.sr { position: absolute; left: -9999px; }
+
+.top { max-width: 70rem; margin: 0 auto 1.5rem; }
+h1 { font: 800 clamp(2.6rem, 8vw, 5.5rem)/0.95 var(--head); letter-spacing: -0.03em; margin: 0 0 .6rem; }
+.summary { font: 500 clamp(1.1rem, 2.4vw, 1.5rem)/1.3 var(--head); margin: 0; max-width: 34rem; }
+.summary b { color: var(--flag); font-weight: 800; }
+
+.finder { max-width: 70rem; margin: 0 auto 2rem; display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: center; }
+input[type=search] {
+  font: inherit; padding: .65rem .9rem; width: min(100%, 22rem);
+  border: 2px solid var(--ink); border-radius: 3px; background: var(--tag); color: var(--ink);
+}
+.cats { display: flex; flex-wrap: wrap; gap: .4rem; }
+.cats button {
+  font: 600 .9rem var(--body); padding: .4rem .8rem; cursor: pointer; color: var(--ink);
+  background: transparent; border: 2px solid var(--ink); border-radius: 99px;
+}
+.cats button[aria-pressed=true] { background: var(--ink); color: var(--board); }
+
+.board {
+  list-style: none; margin: 0 auto; padding: 0; max-width: 70rem;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr)); gap: 1.6rem 1.2rem;
+}
+.tag {
+  position: relative; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer;
+  padding: 2.2rem 1rem 1rem; min-height: 11rem; display: flex; flex-direction: column; gap: .25rem;
+  background: var(--tag); border: 0; border-radius: 4px 4px 14px 4px;
+  box-shadow: 0 2px 0 rgba(0,0,0,.18), 3px 6px 0 rgba(0,0,0,.08);
+}
+.tag::before { /* the hole the tag hangs from */
+  content: ""; position: absolute; top: .7rem; left: 50%; width: 14px; height: 14px; margin-left: -7px;
+  border-radius: 50%; background: var(--board); box-shadow: inset 0 2px 0 rgba(0,0,0,.25);
+}
+.tag h2 { font: 800 1.2rem/1.15 var(--head); margin: 0; }
+.tag .cat { font-size: .85rem; opacity: .7; }
+.tag .state { margin-top: auto; font-weight: 600; font-size: .95rem; }
+.tag.in .state { color: var(--pine); }
+.tag:hover { transform: translateY(-2px) rotate(-.4deg); }
+.tag:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* A tool that's out leaves its outline on the wall, like a shadow board. */
+.tag.out, .tag.overdue { background: transparent; box-shadow: none; border: 2px dashed var(--ink); border-radius: 4px 4px 14px 4px; }
+.tag.out h2, .tag.overdue h2 { opacity: .55; }
+.tag.overdue { border-color: var(--flag); }
+.tag.overdue .state { color: var(--flag); }
+
+.empty { text-align: center; font: 500 1.2rem var(--head); margin-top: 3rem; }
+
+dialog { border: 2px solid var(--ink); border-radius: 6px; background: var(--tag); color: var(--ink); width: min(26rem, 92vw); padding: 1.5rem; }
+dialog::backdrop { background: rgba(20, 30, 28, .55); }
+dialog h3 { font: 800 1.6rem/1.1 var(--head); margin: 0 0 .3rem; }
+dialog p { margin: .3rem 0 1rem; }
+dialog label { display: block; font-weight: 600; margin: .8rem 0 .25rem; }
+dialog select { width: 100%; font: inherit; padding: .55rem; border: 2px solid var(--ink); border-radius: 3px; background: var(--tag); color: var(--ink); }
+.actions { display: flex; gap: .6rem; margin-top: 1.4rem; }
+.btn { font: 600 1rem var(--body); padding: .6rem 1rem; border-radius: 3px; border: 2px solid var(--ink); cursor: pointer; background: transparent; color: var(--ink); }
+.btn.main { background: var(--ink); color: var(--tag); }
+.err { color: var(--flag); font-weight: 600; min-height: 1.4em; margin: .6rem 0 0; }
+
+.toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, 200%); background: var(--ink); color: var(--tag);
+  padding: .7rem 1.1rem; border-radius: 3px; font-weight: 600; transition: transform .25s; max-width: 90vw; }
+.toast.show { transform: translate(-50%, 0); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } .tag:hover { transform: none; } }

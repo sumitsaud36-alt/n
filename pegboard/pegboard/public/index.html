@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pegboard: the Linden Row tool library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Pegboard</h1>
+    <p id="summary" class="summary" aria-live="polite">Counting the tools…</p>
+  </header>
+
+  <form class="finder" role="search" onsubmit="return false">
+    <label class="sr" for="q">Search tools</label>
+    <input id="q" type="search" placeholder="Search drills, ladders, saws" autocomplete="off">
+    <div id="cats" class="cats" role="group" aria-label="Filter by category"></div>
+  </form>
+
+  <main>
+    <ul id="board" class="board"></ul>
+    <p id="empty" class="empty" hidden>Nothing on the wall matches that. Try a shorter word, or clear the category.</p>
+  </main>
+
+  <dialog id="dlg"><form method="dialog" id="dlgBody"></form></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js" type="module"></script>
+</body>
+</html>
